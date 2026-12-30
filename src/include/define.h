@@ -1,29 +1,23 @@
-//°æÈ¨ÐÅÏ¢ 
+//ç‰ˆæƒä¿¡æ¯
 #define _COPYRIGHT_ "https://github.com/JularDepick"
-//°æ±¾ÐÅÏ¢ 
-#define _VERSION_ "1.0.0"
-//×¢²á±íÂ·¾¶(Ô­ÔòÉÏÖ»²Ù×÷ HKEY_LOCAL_MACHINE ¸ùÏî)
+//ç‰ˆæœ¬ä¿¡æ¯
+#define _VERSION_ "1.1.0"
+//æ³¨å†Œè¡¨è·¯å¾„
 #define _REGPATH_ "SOFTWARE\\Wencue\\cvc\\" _VERSION_
-//Ö§³ÖµÄ±à³ÌÓïÑÔ 
+//æ”¯æŒçš„ç¼–ç¨‹è¯­è¨€
 #define _SUPPORT_ "python,c,cpp"
-//UIÎÄ±¾µÄºê¶¨Òå,·½±ã·­Òë³É²»Í¬ÓïÑÔµÄ°æ±¾ 
+//UIæ–‡æœ¬å®å®šä¹‰(ç”¨äºŽç¿»è¯‘æˆä¸åŒè¯­è¨€çš„ç‰ˆæœ¬)
 #include "./UItextdefine.h"
 
-//Ö´ÐÐ³É¹¦ 
+//çŠ¶æ€ç å®šä¹‰
 #define _WELL_ 0
-//´íÎóµÄÑ¡Ïî 
 #define _EROPT_ 1
-//´íÎóµÄÃüÁî 
 #define _ERCMD_ 2
-//È±ÉÙ²ÎÊý 
 #define _MISSARG_ 3
-//²ÎÊý¹ý¶à 
 #define _OVERARG_ 4
-//ÎÞÐ§²ÎÊý 
 #define _FERARG_ 5
-//È¨ÏÞ²»×ã 
 #define _DENIED_ 6
 
-//±£Áô·µ»ØÖµ
-#define _0_ "" 
+//ç©ºè¿”å›žå€¼
+#define _0_ ""
 

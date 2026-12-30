@@ -1,6 +1,3 @@
-//³£Á¿ 
-const string Hexs="0123456789abcdef";
+//åå…­è¿›åˆ¶å­—ç¬¦è¡¨
+constexpr const char* Hexs="0123456789abcdef";
 
-//¿É±ä³£Á¿ 
-string _ROOT_="";
- 

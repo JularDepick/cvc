@@ -1,0 +1,18 @@
+{
+    "_default": {
+        "python": "3.10"
+    },
+    "cpp": {
+        "17": {
+            "path": ""
+        }
+    },
+    "python": {
+        "3.10": {
+            "path": "C:\\Program Files\\Python\\Python313"
+        },
+        "3.9": {
+            "path": "C:\\Program Files\\Python\\Python313"
+        }
+    }
+}

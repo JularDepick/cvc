@@ -1,97 +1,105 @@
 #include <bits/stdc++.h>
 #include <windows.h>
 #include <conio.h>
-//json.hpp À´Ô´ÓÚ https://github.com/nlohmann/json/blob/develop/single_include/nlohmann/json.hpp
+//json.hpp æ¥æº: https://github.com/nlohmann/json/blob/develop/single_include/nlohmann/json.hpp
 #include "./include/json.hpp"
 using namespace std;
 
-//²ÎÊıĞÅÏ¢È«¾ÖÓ³Éä¸±±¾ 
+//å…¨å±€ä¿¡æ¯æ˜ å°„å‰¯æœ¬
 int argc;
 char** argv;
-//ÃüÁîÔËĞĞ×´Ì¬·µ»Ø(×´Ì¬Âë+×´Ì¬ÃèÊö) //Ó¦¸ÃÓÉ¾ßÌåº¯ÊıÎ¬»¤
+//å‘½ä»¤æ‰§è¡ŒçŠ¶æ€ç (çŠ¶æ€ç +çŠ¶æ€æè¿°) //åº”ç”±å‡½æ•°ç»´æŠ¤
 unsigned short echocode=0;
 string echodesc="";
-//Ö´ĞĞ½á¹û //Ó¦¸ÃÓÉ¾ßÌåº¯ÊıÎ¬»¤
+//æ‰§è¡Œç»“æœ //åº”ç”±å‡½æ•°ç»´æŠ¤
 string restext="";
 
-//×Ô¶¨ÒåÍ·ÎÄ¼ş(¶¥²ãÍ·ÎÄ¼ş,ÆäÖĞ¿ÉÄÜÒıÈëÆäËûÍ·ÎÄ¼ş) 
+//è‡ªå®šä¹‰å¤´æ–‡ä»¶(ä¾èµ–å¤´æ–‡ä»¶,æ‰€æœ‰å¯è°ƒç”¨å‡½æ•°çš„å¤´æ–‡ä»¶)
 #include "./include/define.h"
 #include "./include/const.h"
-#include "./include/function.h" 
+#include "./include/function.h"
 
 int main(int _argc,char* _argv[]) {
-	//²ÎÊıĞÅÏ¢Ó³Éäµ½È«¾Ö±äÁ¿ÉÏ 
+	//æ˜ å°„ä¿¡æ¯åˆ°å…¨å±€å˜é‡
 	argc=_argc;
 	argv=_argv;
-	
-	//ÅĞ¶Ï²ÎÊı»ù±¾Çé¿ö 
+
+	//åˆ¤æ–­å‚æ•°æ•°é‡
 	if(argc<=1) {
-		//ÎŞ²ÎÊıÄ¬ÈÏÊä³ö°ïÖúÎÄµµ 
+		//æ— å‚æ•°é»˜è®¤æ˜¾ç¤ºå¸®åŠ©æ–‡æ¡£
 		cout<<getHelpText()<<endl;
 		return 0;
 	}
-	
-	//ÓĞµÚÒ»¸ö²ÎÊı(¼´´«ÈëÁËÃüÁîÃû³Æ)
+
+	//ç¬¬ä¸€æ¡å‚æ•°(å‘½ä»¤æˆ–é€‰é¡¹çš„å­—ç¬¦ä¸²)
 	string cmdstr=argv[1];
-	{	//²éÕÒ¸ÃÃüÁî
+	{	//æŸ¥æ‰¾å¹¶æ‰§è¡Œ
 		string (*fptr)()=nullptr;
 		const int len=fvec.size();
 		for(int i=0;i<len;i++) {
 			if(fvec[i].fname==argv[1]) {
-				//ÃüÁî´æÔÚ
+				//æ‰¾åˆ°äº†
 				fptr=fvec[i].fptr;
-				//Ö´ĞĞ 
-				fptr(); 
+				//æ‰§è¡Œå¹¶è·å–ç»“æœ
+				restext=fptr();
+				break;
 			}
 		}
 		if(!fptr) {
-			//Ã»ÕÒµ½¸ÃÃüÁî
+			//æ²¡æ‰¾åˆ°å‘½ä»¤
 			echocode=(isOpt(cmdstr)? _EROPT_:_ERCMD_);
 		}
 	}
-	
-	//ÔËĞĞ×´Ì¬Âë½âÎö
+
+	//å¤„ç†çŠ¶æ€ç 
 	switch(echocode) {
 		case _WELL_: {
 			echodesc="";
 			break;
 		}
 		case _EROPT_: {
-			echodesc=("´íÎóµÄÑ¡Ïî" " " +cmdstr+" !\n");
+			echodesc="æœªçŸ¥çš„é€‰é¡¹: " +cmdstr+" !\n";
 			guessCommand();
 			break;
 		}
 		case _ERCMD_: {
-			echodesc=("´íÎóµÄÃüÁî" ": " +cmdstr+" !\n");
+			echodesc="æœªçŸ¥çš„å‘½ä»¤: "+cmdstr+" !\n";
 			guessCommand();
 			break;
 		}
 		case _MISSARG_: {
-			echodesc=("È±Ê§µÄ²ÎÊı" ": ");
+			echodesc="ç¼ºå¤±çš„å‚æ•°: ";
 			break;
 		}
 		case _OVERARG_: {
-			echodesc=("¹ı¶àµÄ²ÎÊı" ": ");
+			echodesc="å¤šä½™çš„å‚æ•°: ";
 			break;
 		}
 		case _FERARG_: {
-			echodesc=("´íÎóµÄ²ÎÊı" ": ");
+			echodesc="éæ³•çš„å‚æ•°: ";
 			break;
 		}
 		case _DENIED_: {
-			echodesc=("½ûÖ¹µÄ²Ù×÷" ": ");
+			echodesc="ç¦æ­¢çš„å‚æ•°: ";
 			break;
 		}
 		default: {
-			echodesc=("³ÌĞò·¢ÉúÁËÎ´Öª´íÎó,ÒÑ¼ÓÈëµ½ÈÕÖ¾ÎÄ¼ş cvc.log ,ÇëÉÏ±¨¿ª·¢Õß³¢ÊÔĞŞ¸´" "!");
-			//¼ÇÈëÎ´Öª´íÎóÈÕÖ¾ Write in Unkown Error Log
-			logErr(); 
+			echodesc="å‡ºç°æœªçŸ¥çš„é”™è¯¯,å·²è®°å½•åˆ°æ—¥å¿—æ–‡ä»¶ cvc.log ,è¯·åé¦ˆç»™å¼€å‘è€…è¿›è¡Œä¿®å¤!";
+			//å†™å…¥æœªçŸ¥é”™è¯¯æ—¥å¿—
+			logErr();
 			break;
 		}
 	}
-	
-	//Êä³öÖ´ĞĞ½á¹û 
-	cout<<echodesc<<restext<<endl;
-	
+
+	//è¾“å‡ºæ‰§è¡Œç»“æœ(å¸¦é¢œè‰²)
+	if(echocode!=_WELL_) {
+		//é”™è¯¯ä¿¡æ¯ç”¨çº¢è‰²
+		colorPrint(echodesc,0x0407);
+		colorPrint(restext,0x0407,"\n");
+	} else {
+		//æˆåŠŸä¿¡æ¯ç”¨ç»¿è‰²
+		colorPrint(restext,0x0207,"\n");
+	}
+
 	return 0;
 }

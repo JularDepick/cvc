@@ -1,6 +1,9 @@
 double getSimilarity(string a, string b) {
     if(a.empty() && b.empty()) {
-        return -1;
+        return 0;
+    }
+    if(a.empty() || b.empty()) {
+        return 0;
     }
     const string& longer=((a.size()>=b.size())? a:b);
     const string& shorter=((a.size()<b.size())? a:b);

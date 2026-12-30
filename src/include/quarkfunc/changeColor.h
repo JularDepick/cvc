@@ -1,5 +1,5 @@
 string changeColor(unsigned int code=0x07,bool global=1) {
-	//¸Ä±ä¿ØÖÆÌ¨ÑÕÉ«£¬ÓĞÈ«¾Ö(Ä¬ÈÏ)ºÍ¾Ö²¿(µ½ÏÂÒ»´Îµ÷ÓÃÎªÖ¹)Á½ÖÖÑ¡Ôñ 
+	//æ”¹å˜æ§åˆ¶å°é¢œè‰²,å¯é€‰å…¨å±€(é»˜è®¤)æˆ–å±€éƒ¨(åˆ°ä¸‹ä¸€æ¬¡è°ƒç”¨ä¸ºæ­¢)
 	if(global) {
 		if(code==0x07) {
 			system("color 07");
@@ -15,4 +15,4 @@ string changeColor(unsigned int code=0x07,bool global=1) {
 		SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE),code);
 	}
 	return _0_;
-} 
+}

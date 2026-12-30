@@ -1,5 +1,5 @@
 bool colorPrint(string target,unsigned short color=0x0407,string then="",ostream& fout=cout) {
-	//²ÎÊıcolor: Ç°Á½Î»´ú±í¸ß¹âÑÕÉ«£¬ºóÁ½Î»´ú±í¿ØÖÆÌ¨Ô­É«£¬Ä¬ÈÏÊÇºÚµ×ºì×ÖºÍºÚµ×°××Ö 
+	//color: é«˜8ä½ä¸ºé«˜äº®é¢œè‰²,ä½8ä½ä¸ºæ§åˆ¶å°åŸè‰²(é»˜è®¤é»‘åº•ç™½å­—,é»‘åº•çº¢å­—)
 	if(!fout.good()) {
 		return 1;
 	}

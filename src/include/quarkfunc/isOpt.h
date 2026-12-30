@@ -1,11 +1,6 @@
 bool isOpt(string str) {
-	if(str.size()<=2) {
+	if(str.size()<3) {
 		return 0;
 	}
-	if(str[0]=='-') {
-		if(str[1]=='-') {
-			return 1;
-		}
-	}
-	return 0;
+	return (str[0]=='-' && str[1]=='-');
 }
